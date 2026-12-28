@@ -52,6 +52,7 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--surface);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -252,8 +253,9 @@ h4 {
 
 .btn--nav {
   min-height: 40px;
-  padding: 9px 18px;
-  font-size: 0.88rem;
+  padding: 9px clamp(12px, 1.25vw, 18px);
+  font-size: clamp(0.82rem, 0.88vw, 0.88rem);
+  flex-shrink: 0;
 }
 
 .btn--white {
@@ -303,6 +305,7 @@ h4 {
   position: sticky;
   top: 0;
   z-index: 100;
+  width: 100%;
   height: var(--header-h);
   background: rgba(255, 255, 255, 0.96);
   border-bottom: 1px solid rgba(220, 228, 235, 0.85);
@@ -334,7 +337,7 @@ h4 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: clamp(10px, 1.5vw, 24px);
 }
 
 .brand {
@@ -359,7 +362,8 @@ h4 {
 .desktop-nav {
   display: none;
   align-items: center;
-  gap: 4px;
+  min-width: 0;
+  gap: clamp(0px, 0.35vw, 4px);
 }
 
 .nav-item {
@@ -372,11 +376,11 @@ h4 {
   align-items: center;
   gap: 5px;
   min-height: 44px;
-  padding: 8px 12px;
+  padding: 8px clamp(6px, 0.8vw, 12px);
   border: none;
   background: transparent;
   color: var(--ink);
-  font-size: 0.89rem;
+  font-size: clamp(0.81rem, 0.88vw, 0.89rem);
   font-weight: 500;
   border-radius: var(--radius-sm);
   cursor: pointer;
@@ -411,6 +415,7 @@ h4 {
   top: calc(100% + 10px);
   left: -12px;
   min-width: 560px;
+  max-width: calc(100vw - 32px);
   padding: 20px;
   background: #ffffff;
   border: 1px solid var(--line);
@@ -424,6 +429,11 @@ h4 {
 
 .nav-panel[hidden] {
   display: none;
+}
+
+.nav-item:last-of-type .nav-panel {
+  left: auto;
+  right: -12px;
 }
 
 .nav-panel-group-title {
@@ -467,6 +477,7 @@ h4 {
 .header-actions {
   display: none;
   align-items: center;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -483,7 +494,7 @@ h4 {
   cursor: pointer;
 }
 
-@media (min-width: 1080px) {
+@media (min-width: 1120px) {
   .desktop-nav,
   .header-actions {
     display: flex;
@@ -3477,6 +3488,10 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
     align-items: center;
     justify-content: space-between;
   }
+}
+
+.closing-inner .btn {
+  flex-shrink: 0;
 }
 
 .closing-inner h2 {
