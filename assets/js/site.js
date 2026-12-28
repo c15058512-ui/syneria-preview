@@ -9,6 +9,11 @@ function initHeaderScroll() {
   const progress = document.querySelector(".scroll-progress");
   if (!header && !progress) return;
 
+  let maxScroll = 1;
+  function measure() {
+    maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
   let ticking = false;
   function update() {
     ticking = false;
@@ -16,12 +21,17 @@ function initHeaderScroll() {
     header?.classList.toggle("is-scrolled", y > 16);
     header?.classList.toggle("is-past-hero", y > 260);
     if (progress) {
-      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.max(0, Math.min(1, y / max));
+      const ratio = Math.max(0, Math.min(1, y / maxScroll));
       progress.style.transform = `scaleX(${ratio.toFixed(4)})`;
     }
   }
 
+  measure();
+  window.addEventListener("load", () => { measure(); update(); }, { passive: true });
+  window.addEventListener("resize", () => { measure(); update(); }, { passive: true });
+  if ("ResizeObserver" in window && document.body) {
+    new ResizeObserver(() => { measure(); }).observe(document.body);
+  }
   window.addEventListener("scroll", () => {
     if (!ticking) {
       ticking = true;
@@ -29,6 +39,40 @@ function initHeaderScroll() {
     }
   }, { passive: true });
   update();
+}
+
+// Active uniquement les animations SVG décoratives visibles à l'écran et quand l'onglet est actif
+function initAnimScopes() {
+  const scopes = Array.from(
+    document.querySelectorAll(".hero-lens, [data-chain], .schematic-card, .dc-stage-card, .ind-schematic-card")
+  );
+  if (scopes.length === 0) return;
+
+  if (!("IntersectionObserver" in window)) {
+    scopes.forEach((el) => el.classList.add("is-in-view"));
+    return;
+  }
+
+  const visibleSet = new Set();
+  function sync() {
+    const activeTab = !document.hidden;
+    scopes.forEach((el) => {
+      el.classList.toggle("is-in-view", activeTab && visibleSet.has(el));
+    });
+  }
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) visibleSet.add(entry.target);
+        else visibleSet.delete(entry.target);
+      });
+      sync();
+    },
+    { threshold: 0.01 }
+  );
+  scopes.forEach((el) => io.observe(el));
+  document.addEventListener("visibilitychange", sync);
 }
 
 function initDesktopDropdowns() {
@@ -1114,6 +1158,7 @@ function initHeatFilter() {
 }
 
 initHeaderScroll();
+initAnimScopes();
 initDesktopDropdowns();
 initMobileDrawer();
 initReveals();

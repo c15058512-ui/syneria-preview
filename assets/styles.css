@@ -305,15 +305,13 @@ h4 {
   top: 0;
   z-index: 100;
   height: var(--header-h);
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(14px) saturate(135%);
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  border-bottom: 1px solid rgba(220, 228, 235, 0.72);
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(220, 228, 235, 0.85);
   transition: background-color 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
 .site-header.is-scrolled {
-  background: rgba(255, 255, 255, 0.94);
+  background: #ffffff;
   border-bottom-color: var(--line);
   box-shadow: 0 8px 28px rgba(19, 43, 64, 0.055);
 }
@@ -326,6 +324,7 @@ h4 {
   width: 100%;
   transform-origin: left center;
   transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, var(--copper) 0%, var(--blue) 52%, var(--logo-green) 100%);
   pointer-events: none;
   z-index: 102;
@@ -414,8 +413,7 @@ h4 {
   left: -12px;
   min-width: 560px;
   padding: 20px;
-  background: rgba(255, 255, 255, 0.98);
-  backdrop-filter: blur(16px);
+  background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   box-shadow: 0 24px 54px rgba(18, 40, 61, 0.12), 0 2px 8px rgba(18, 40, 61, 0.04);
@@ -592,6 +590,8 @@ h4 {
   width: 100%;
   height: 100%;
   pointer-events: none;
+  will-change: transform;
+  contain: strict;
   z-index: 0;
 }
 
@@ -716,12 +716,11 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   margin-top: 24px;
 }
 
-/* Socle architectural pleine largeur verre dépoli — Scène isométrique 2.5D */
+/* Socle architectural pleine largeur verre translucide (zéro backdrop-filter coûteux) */
 .hero-lens {
   position: relative;
-  background: rgba(255, 255, 255, 0.64);
-  backdrop-filter: blur(14px) saturate(145%);
-  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  background: rgba(255, 255, 255, 0.84);
+  contain: layout style;
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
     0 30px 70px rgba(19, 43, 64, 0.1),
@@ -766,7 +765,8 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   border-radius: 50%;
   background: var(--logo-green);
   box-shadow: 0 0 0 3px rgba(46, 139, 110, 0.18);
-  animation: pulseBeacon 2.8s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: pulseDotGpu 2.8s ease-in-out infinite;
 }
 
 .lens-spec {
@@ -809,7 +809,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .lens-diagram {
   margin: 12px 0 10px;
   border-radius: var(--radius-md);
-  background: linear-gradient(180deg, rgba(248, 251, 254, 0.54) 0%, rgba(235, 242, 248, 0.42) 100%);
+  background: linear-gradient(180deg, rgba(248, 251, 254, 0.7) 0%, rgba(235, 242, 248, 0.58) 100%);
   border: 1px solid rgba(28, 61, 90, 0.07);
   overflow: hidden;
 }
@@ -838,6 +838,12 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .iso-waste-plume {
   stroke-dasharray: 5 5;
   animation: plumeRise 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.hero-lens.is-in-view .iso-waste-plume,
+.dc-stage-card.is-in-view .iso-waste-plume {
+  animation-play-state: running;
 }
 
 @keyframes plumeRise {
@@ -853,14 +859,20 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .iso-recovery-flow {
   stroke-dasharray: 7 7;
   animation: schFlow 2.1s linear infinite;
+  animation-play-state: paused;
   transition: opacity 420ms ease;
+}
+
+.hero-lens.is-in-view .iso-recovery-flow {
+  animation-play-state: running;
 }
 
 .hero-lens[data-flow-mode="initial"] .iso-recovery-pipe {
   opacity: 0.2;
 }
 
-.hero-lens[data-flow-mode="initial"] .iso-recovery-flow {
+.hero-lens[data-flow-mode="initial"] .iso-recovery-flow,
+.hero-lens.is-in-view[data-flow-mode="initial"] .iso-recovery-flow {
   opacity: 0.06;
   animation-play-state: paused;
 }
@@ -876,7 +888,12 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .iso-electric-flow {
   stroke-dasharray: 6 8;
   animation: schFlow 2.6s linear infinite;
+  animation-play-state: paused;
   transition: opacity 420ms ease;
+}
+
+.hero-lens.is-in-view .iso-electric-flow {
+  animation-play-state: running;
 }
 
 .hero-lens[data-flow-mode="initial"] .iso-electric-flow {
@@ -916,7 +933,14 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .iso-fan-spin {
   transform-box: fill-box;
   transform-origin: center;
+  will-change: transform;
   animation: subtleSpin 6s linear infinite;
+  animation-play-state: paused;
+}
+
+.hero-lens.is-in-view .iso-fan-spin,
+.expertise-card:hover .iso-fan-spin {
+  animation-play-state: running;
 }
 
 @keyframes subtleSpin {
@@ -925,12 +949,14 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   }
 }
 
-@keyframes pulseBeacon {
+@keyframes pulseDotGpu {
   0%, 100% {
-    box-shadow: 0 0 0 3px rgba(46, 139, 110, 0.16);
+    opacity: 1;
+    transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(46, 139, 110, 0.05);
+    opacity: 0.55;
+    transform: scale(0.86);
   }
 }
 
@@ -1063,6 +1089,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .section {
   padding: var(--section-y) 0;
+  contain: layout style;
 }
 
 .section--alabaster {
@@ -1603,22 +1630,14 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   border-radius: 50%;
   background: #77d4b3;
   box-shadow: 0 0 0 3px rgba(119, 212, 179, 0.18);
-  animation: pulseChainDot 2.2s ease-in-out infinite;
+  will-change: transform, opacity;
+  animation: pulseDotGpu 2.2s ease-in-out infinite;
 }
 
 .chain-cycle-btn[aria-pressed="false"] .chain-cycle-dot {
   background: #e6b37d;
   box-shadow: 0 0 0 3px rgba(230, 179, 125, 0.16);
   animation: none;
-}
-
-@keyframes pulseChainDot {
-  0%, 100% {
-    box-shadow: 0 0 0 3px rgba(119, 212, 179, 0.18);
-  }
-  50% {
-    box-shadow: 0 0 0 6px rgba(119, 212, 179, 0.04);
-  }
 }
 
 .energy-rail-track {
@@ -1702,21 +1721,24 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .chain-step-fill {
   display: block;
   height: 100%;
-  width: 0%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
   background: linear-gradient(90deg, #5da1c7 0%, #77d4b3 100%);
 }
 
 .chain-step-btn.is-passed .chain-step-fill {
-  width: 100%;
+  transform: scaleX(1);
   opacity: 0.55;
 }
 
 .chain-step-btn.is-active .chain-step-fill {
-  width: 100%;
+  transform: scaleX(1);
 }
 
 [data-chain].is-autoplaying .chain-step-btn.is-active .chain-step-fill {
-  width: 0%;
+  transform: scaleX(0);
   animation: chainStepFill 3.8s linear forwards;
 }
 
@@ -1726,10 +1748,10 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 @keyframes chainStepFill {
   from {
-    width: 0%;
+    transform: scaleX(0);
   }
   to {
-    width: 100%;
+    transform: scaleX(1);
   }
 }
 
@@ -1813,6 +1835,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .hub-box {
   margin-top: 32px;
   padding: 20px 22px 18px;
+  contain: layout style;
   border-radius: var(--radius-lg);
   background:
     radial-gradient(ellipse 48% 68% at 42% 50%, rgba(46, 139, 110, 0.14) 0%, rgba(12, 30, 46, 0) 70%),
@@ -1828,12 +1851,21 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .orbital-ring-spin {
   transform-origin: 365px 155px;
+  will-change: transform;
   animation: orbitalRotate 48s linear infinite;
+  animation-play-state: paused;
 }
 
 .orbital-ring-spin--reverse {
   transform-origin: 365px 155px;
+  will-change: transform;
   animation: orbitalRotateReverse 64s linear infinite;
+  animation-play-state: paused;
+}
+
+[data-chain].is-in-view .orbital-ring-spin,
+[data-chain].is-in-view .orbital-ring-spin--reverse {
+  animation-play-state: running;
 }
 
 @keyframes orbitalRotate {
@@ -1860,6 +1892,11 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   stroke-width: 2.3;
   stroke-dasharray: 6 6;
   animation: schFlow 2s linear infinite;
+  animation-play-state: paused;
+}
+
+[data-chain].is-in-view .hub-line.is-lit {
+  animation-play-state: running;
 }
 
 .hub-node {
@@ -1941,6 +1978,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   display: flex;
   flex-direction: column;
   background: #ffffff;
+  contain: layout style;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   overflow: hidden;
@@ -2004,10 +2042,17 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .bp-flow {
   stroke-dasharray: 5 5;
   animation: schFlow 3s linear infinite;
+  animation-play-state: paused;
+}
+
+[data-chain].is-in-view .bp-flow,
+.expertise-card:hover .bp-flow,
+.expertise-card:focus-visible .bp-flow {
+  animation-play-state: running;
 }
 
 .expertise-card:hover .bp-flow {
-  animation-duration: 1.5s;
+  animation-duration: 1.6s;
 }
 
 .expertise-body {
@@ -2103,6 +2148,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .decret-explorer {
   background: #ffffff;
+  contain: layout style;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 24px 24px 20px;
@@ -2450,6 +2496,11 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .sch-flow-dash {
   stroke-dasharray: 7 7;
   animation: schFlow 2.6s linear infinite;
+  animation-play-state: paused;
+}
+
+.schematic-card.is-in-view .sch-flow-dash {
+  animation-play-state: running;
 }
 
 @keyframes schFlow {
@@ -2906,15 +2957,11 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   transition: opacity 180ms ease;
 }
 
-.ind-node:hover,
-.ind-node:focus-visible,
-.ind-node.is-active {
-  filter: drop-shadow(0 6px 14px rgba(28, 61, 90, 0.22));
-}
-
+.ind-node:hover polygon,
+.ind-node:focus-visible polygon,
 .ind-node.is-active polygon {
-  stroke-opacity: 0.9;
-  stroke-width: 1.4;
+  stroke-opacity: 0.95;
+  stroke-width: 1.6;
 }
 
 .dc-svg {
