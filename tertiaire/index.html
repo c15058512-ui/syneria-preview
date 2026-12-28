@@ -184,11 +184,11 @@
 
         <!-- Lignes de grille calibrées -->
         <line x1="54" y1="48" x2="506" y2="48" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <text x="46" y="51.5" text-anchor="end" fill="#a9c1d4" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">100 %</text><line x1="54" y1="85" x2="506" y2="85" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <text x="46" y="88.5" text-anchor="end" fill="#a9c1d4" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">75 %</text><line x1="54" y1="122" x2="506" y2="122" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <text x="46" y="125.5" text-anchor="end" fill="#a9c1d4" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">50 %</text><line x1="54" y1="159" x2="506" y2="159" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <text x="46" y="162.5" text-anchor="end" fill="#a9c1d4" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">25 %</text><line x1="54" y1="196" x2="506" y2="196" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
-              <text x="46" y="199.5" text-anchor="end" fill="#a9c1d4" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">0 %</text>
+              <text x="46" y="51.5" text-anchor="end" fill="#a9c1d4" font-size="11" font-weight="500" font-family="Inter, sans-serif">100 %</text><line x1="54" y1="85" x2="506" y2="85" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <text x="46" y="88.5" text-anchor="end" fill="#a9c1d4" font-size="11" font-weight="500" font-family="Inter, sans-serif">75 %</text><line x1="54" y1="122" x2="506" y2="122" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <text x="46" y="125.5" text-anchor="end" fill="#a9c1d4" font-size="11" font-weight="500" font-family="Inter, sans-serif">50 %</text><line x1="54" y1="159" x2="506" y2="159" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <text x="46" y="162.5" text-anchor="end" fill="#a9c1d4" font-size="11" font-weight="500" font-family="Inter, sans-serif">25 %</text><line x1="54" y1="196" x2="506" y2="196" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+              <text x="46" y="199.5" text-anchor="end" fill="#a9c1d4" font-size="11" font-weight="500" font-family="Inter, sans-serif">0 %</text>
 
         <!-- Zone d'écart cuivre (énergie évitée) -->
         <path class="spline-morph" data-spline-gap d="M 78,48 C 138.3,48 151.7,107.2 212,107.2 C 272.3,107.2 285.7,122 346,122 C 406.3,122 419.7,136.8 480,136.8 L 480,48 L 78,48 Z" fill="url(#gapGrad-marine)"/>
@@ -198,15 +198,15 @@
 
         <!-- Ligne de base plate Sans action -->
         <line data-spline-base x1="54" y1="48" x2="506" y2="48" stroke="#e6b37d" stroke-width="1.5" stroke-dasharray="5 5"/>
-        <text data-spline-base-label x="504" y="40" text-anchor="end" fill="#e6b37d" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Sans action</text>
+        <text data-spline-base-label x="504" y="40" text-anchor="end" fill="#e6b37d" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Sans action</text>
 
         <!-- Bande de conformité Décret BACS (visible uniquement sur l'onglet BACS) -->
         <g class="spline-bacs-overlay" data-spline-bacs>
           <rect x="194" y="34" width="36" height="162" rx="4" fill="#77d4b3" fill-opacity="0.18" stroke="#77d4b3" stroke-opacity="0.35" stroke-width="1"/>
           <line x1="134" y1="42" x2="134" y2="196" stroke="#e6b37d" stroke-opacity="0.82" stroke-width="1.3" stroke-dasharray="4 3"/>
           <rect x="82" y="18" width="104" height="20" rx="4" fill="#153047" stroke="#e6b37d" stroke-width="1"/>
-          <text x="134" y="31.5" text-anchor="middle" fill="#e6b37d" font-size="9" font-weight="700" font-family="Inter, sans-serif">&gt; 290 kW · actif</text>
-          <text x="212" y="186" text-anchor="middle" fill="#77d4b3" font-size="8.6" font-weight="700" font-family="Inter, sans-serif">&gt; 70 kW</text>
+          <text x="134" y="31.5" text-anchor="middle" fill="#e6b37d" font-size="9.8" font-weight="700" font-family="Inter, sans-serif">&gt; 290 kW · actif</text>
+          <text x="212" y="186" text-anchor="middle" fill="#77d4b3" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">&gt; 70 kW</text>
         </g>
 
         <!-- Crosshair de précision -->
@@ -217,11 +217,11 @@
         <path class="spline-morph" data-spline-curve d="M 78,48 C 138.3,48 151.7,107.2 212,107.2 C 272.3,107.2 285.7,122 346,122 C 406.3,122 419.7,136.8 480,136.8" stroke="#77d4b3" stroke-width="2.8" stroke-linecap="round"/>
 
         <!-- Étiquettes X et valeurs secondaires -->
-        <text data-spline-xlabel x="78" y="218" text-anchor="middle" fill="#a9c1d4" font-size="11" font-weight="600" font-family="Inter, sans-serif">Référence</text>
-              <text data-spline-val x="78" y="72" text-anchor="middle" fill="#e6f0f7" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">Départ</text><text data-spline-xlabel x="212" y="218" text-anchor="middle" fill="#a9c1d4" font-size="11" font-weight="600" font-family="Inter, sans-serif">2030</text>
-              <text data-spline-val x="212" y="131.2" text-anchor="middle" fill="#e6f0f7" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0">− 40 %</text><text data-spline-xlabel x="346" y="218" text-anchor="middle" fill="#a9c1d4" font-size="11" font-weight="600" font-family="Inter, sans-serif">2040</text>
-              <text data-spline-val x="346" y="146" text-anchor="middle" fill="#e6f0f7" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 50 %</text><text data-spline-xlabel x="480" y="218" text-anchor="middle" fill="#a9c1d4" font-size="11" font-weight="600" font-family="Inter, sans-serif">2050</text>
-              <text data-spline-val x="480" y="160.8" text-anchor="middle" fill="#e6f0f7" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 60 %</text>
+        <text data-spline-xlabel x="78" y="218" text-anchor="middle" fill="#a9c1d4" font-size="12" font-weight="600" font-family="Inter, sans-serif">Référence</text>
+              <text data-spline-val x="78" y="72" text-anchor="middle" fill="#e6f0f7" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">Départ</text><text data-spline-xlabel x="212" y="218" text-anchor="middle" fill="#a9c1d4" font-size="12" font-weight="600" font-family="Inter, sans-serif">2030</text>
+              <text data-spline-val x="212" y="131.2" text-anchor="middle" fill="#e6f0f7" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0">− 40 %</text><text data-spline-xlabel x="346" y="218" text-anchor="middle" fill="#a9c1d4" font-size="12" font-weight="600" font-family="Inter, sans-serif">2040</text>
+              <text data-spline-val x="346" y="146" text-anchor="middle" fill="#e6f0f7" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 50 %</text><text data-spline-xlabel x="480" y="218" text-anchor="middle" fill="#a9c1d4" font-size="12" font-weight="600" font-family="Inter, sans-serif">2050</text>
+              <text data-spline-val x="480" y="160.8" text-anchor="middle" fill="#e6f0f7" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 60 %</text>
 
         <!-- 4 nœuds concentriques interactifs -->
         <g class="spline-node" data-spline-node="ref" aria-label="Référence Départ">
@@ -245,7 +245,7 @@
         <!-- Pilule flottante active -->
         <g class="spline-pill-group" data-spline-pill transform="translate(144, 65.2)">
           <rect x="0" y="0" width="136" height="26" rx="5" fill="#153047" stroke="#77d4b3" stroke-width="1.35"/>
-          <text data-spline-pill-text x="68" y="17" text-anchor="middle" fill="#e6f0f7" font-size="11" font-weight="700" font-family="Inter, sans-serif">2030 · − 40 %</text>
+          <text data-spline-pill-text x="68" y="17" text-anchor="middle" fill="#e6f0f7" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">2030 · − 40 %</text>
         </g>
       </svg>
     </div>

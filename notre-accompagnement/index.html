@@ -211,8 +211,8 @@
           <span class="chain-readout-label" data-chain-readout-label>Livrable — Conseiller</span>
           <p class="chain-readout-text" data-chain-readout>Feuille de route de décarbonation, priorités par site et aide à la décision.</p>
         </div>
-        <div class="hub-box">
-    <svg class="hub-svg" viewBox="0 0 880 310" fill="none" data-hub-diagram role="img" aria-label="Constellation de coordination reliant votre site au cœur Syneria et aux cinq spécialités partenaires">
+        <div class="hub-box" data-hub-diagram>
+    <svg class="hub-svg" viewBox="0 0 880 310" fill="none" role="img" aria-label="Constellation de coordination reliant votre site au cœur Syneria et aux cinq spécialités partenaires">
       <defs>
         <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#2e8b6e" stop-opacity="0.34"/>
@@ -289,6 +289,54 @@
         <text class="hub-node-label" x="614" y="270" font-size="12" font-weight="600" font-family="Inter, sans-serif">Achat d’énergie</text>
       </g>
     </svg>
+    <div class="hub-mobile" aria-label="Coordination Syneria et réseau de partenaires">
+      <div class="hub-m-card hub-m-card--site">
+        <span class="hub-m-kicker">Point de départ</span>
+        <strong>Votre site</strong>
+        <span>Un seul interlocuteur du début à la fin</span>
+      </div>
+      <div class="hub-m-rail" aria-hidden="true"><span class="hub-m-rail-dot"></span></div>
+      <div class="hub-m-card hub-m-card--core">
+        <svg viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
+  <path d="M44 19C41 14.5 36.2 12 30.8 12C22 12 16 17.4 16 24.4C16 30.2 20.1 33.4 27.6 35.1L31.4 36L34.7 28.4L30.2 27.3C26.5 26.4 25.2 25.3 25.2 23.6C25.2 21.3 27.4 19.8 30.8 19.8C33.8 19.8 36 21 37.5 23.1L44 19Z" fill="#7bb5d9"/>
+  <path d="M20 45C23 49.5 27.8 52 33.2 52C42 52 48 46.6 48 39.6C48 33.8 43.9 30.6 36.4 28.9L32.6 28L29.3 35.6L33.8 36.7C37.5 37.6 38.8 38.7 38.8 40.4C38.8 42.7 36.6 44.2 33.2 44.2C30.2 44.2 28 43 26.5 40.9L20 45Z" fill="#58b698"/>
+</svg>
+        <div>
+          <strong>SYNERIA</strong>
+          <span>Coordination technique, financière et travaux</span>
+        </div>
+      </div>
+      <div class="hub-m-rail hub-m-rail--branch" aria-hidden="true"><span class="hub-m-rail-dot"></span></div>
+      <div class="hub-m-list" role="group" aria-label="Partenaires mobilisés selon l’étape">
+        <button type="button" class="hub-m-node" data-hub-id="be" data-hub-node="be" aria-label="Bureaux d’études">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">01</span>
+        <span class="hub-m-label">Bureaux d’études</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="travaux" data-hub-node="travaux" aria-label="Entreprises de travaux">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">02</span>
+        <span class="hub-m-label">Entreprises de travaux</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="financeurs" data-hub-node="financeurs" aria-label="Financeurs">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">03</span>
+        <span class="hub-m-label">Financeurs</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="solaire" data-hub-node="solaire" aria-label="Spécialistes solaire">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">04</span>
+        <span class="hub-m-label">Spécialistes solaire</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="achat" data-hub-node="achat" aria-label="Achat d’énergie">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">05</span>
+        <span class="hub-m-label">Achat d’énergie</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button>
+      </div>
+      <p class="hub-m-hint">Touchez un partenaire pour voir sur quelles étapes il intervient.</p>
+    </div>
   </div>
       </div>
       <p class="chain-partners">Nous nous appuyons sur un réseau de partenaires choisis pour chaque sujet : bureaux d’études, entreprises de travaux, financeurs, spécialistes du solaire et de l’achat d’énergie. Vous gardez un seul interlocuteur.</p>

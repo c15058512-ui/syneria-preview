@@ -197,12 +197,20 @@
                 <text x="233" y="216" text-anchor="middle" fill="#1c3d5a" font-size="13" font-weight="600" font-family="Inter, sans-serif">Évaporateur</text>
               </g>
             </svg>
+            <div class="mob-pill-bar" role="group" aria-label="Choisir un organe du circuit frigorifique">
+              <button type="button" class="mob-pill is-active" data-sch-key="condenseur">Condenseur</button>
+              <button type="button" class="mob-pill" data-sch-key="recuperateur">Récupérateur</button>
+              <button type="button" class="mob-pill" data-sch-key="eau">Eau chaude</button>
+              <button type="button" class="mob-pill" data-sch-key="compresseur">Compresseur</button>
+              <button type="button" class="mob-pill" data-sch-key="detendeur">Détendeur</button>
+              <button type="button" class="mob-pill" data-sch-key="evaporateur">Évaporateur</button>
+            </div>
             <div class="schematic-inspector" aria-live="polite">
               <span class="schematic-inspector-kicker">Inspecteur du circuit</span>
               <strong data-sch-title>Condenseur — Haute pression flottante</strong>
               <p data-sch-text>Lorsque l’air extérieur fraîchit, la pression de condensation peut descendre pour alléger le travail du compresseur tout au long de l’année.</p>
             </div>
-            <p class="schematic-hint">Survolez ou sélectionnez un élément du schéma pour afficher son rôle.</p>
+            <p class="schematic-hint">Sélectionnez un élément du schéma pour afficher son rôle.</p>
           </div>
         </div>
       </section>

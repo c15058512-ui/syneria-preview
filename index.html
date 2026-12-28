@@ -361,6 +361,40 @@
           <text x="698" y="75" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Pilotage</text>
         </g>
       </svg>
+      <div class="lens-mobile-flow" aria-label="Architecture énergétique interactive sur mobile">
+        <button type="button" class="lens-m-card" data-iso-zone="industrie" aria-pressed="false">
+          <span class="lens-m-top">
+            <span class="lens-m-badge lens-m-badge--copper">Pression flottante</span>
+            <span class="lens-m-state lens-m-state--initial">Chaleur dissipée</span>
+            <span class="lens-m-state lens-m-state--syneria">Chaleur captée</span>
+          </span>
+          <strong>Site industriel · Froid</strong>
+          <span class="lens-m-sub">Réduction de la pression de condensation et captation de la chaleur fatale</span>
+        </button>
+        <div class="lens-m-link" aria-hidden="true">
+          <span class="lens-m-line"></span>
+          <span class="lens-m-link-pill">↓ Récupération chaleur</span>
+        </div>
+        <button type="button" class="lens-m-card lens-m-card--core" data-iso-zone="syneria" aria-pressed="false">
+          <span class="lens-m-top">
+            <span class="lens-m-badge lens-m-badge--core">SYNERIA</span>
+            <span class="lens-m-core-tag">Un seul interlocuteur</span>
+          </span>
+          <strong>Échangeur et pilotage</strong>
+          <span class="lens-m-sub">Coordination technique, financement et suivi jusqu’aux résultats</span>
+        </button>
+        <div class="lens-m-link" aria-hidden="true">
+          <span class="lens-m-line"></span>
+          <span class="lens-m-link-pill lens-m-link-pill--blue">↓ Pilotage continu</span>
+        </div>
+        <button type="button" class="lens-m-card" data-iso-zone="tertiaire" aria-pressed="false">
+          <span class="lens-m-top">
+            <span class="lens-m-badge lens-m-badge--green">Trajectoire 2030</span>
+          </span>
+          <strong>Bâtiment tertiaire</strong>
+          <span class="lens-m-sub">Eau chaude préchauffée, régulation BACS et conformité OPERAT</span>
+        </button>
+      </div>
     </div>
     <div class="lens-footer">
       <p class="lens-caption" data-flow-caption aria-live="polite"></p>
@@ -798,8 +832,8 @@
           <span class="chain-readout-label" data-chain-readout-label>Livrable — Conseiller</span>
           <p class="chain-readout-text" data-chain-readout>Feuille de route de décarbonation, priorités par site et aide à la décision.</p>
         </div>
-        <div class="hub-box">
-    <svg class="hub-svg" viewBox="0 0 880 310" fill="none" data-hub-diagram role="img" aria-label="Constellation de coordination reliant votre site au cœur Syneria et aux cinq spécialités partenaires">
+        <div class="hub-box" data-hub-diagram>
+    <svg class="hub-svg" viewBox="0 0 880 310" fill="none" role="img" aria-label="Constellation de coordination reliant votre site au cœur Syneria et aux cinq spécialités partenaires">
       <defs>
         <radialGradient id="coreHalo" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#2e8b6e" stop-opacity="0.34"/>
@@ -876,6 +910,54 @@
         <text class="hub-node-label" x="614" y="270" font-size="12" font-weight="600" font-family="Inter, sans-serif">Achat d’énergie</text>
       </g>
     </svg>
+    <div class="hub-mobile" aria-label="Coordination Syneria et réseau de partenaires">
+      <div class="hub-m-card hub-m-card--site">
+        <span class="hub-m-kicker">Point de départ</span>
+        <strong>Votre site</strong>
+        <span>Un seul interlocuteur du début à la fin</span>
+      </div>
+      <div class="hub-m-rail" aria-hidden="true"><span class="hub-m-rail-dot"></span></div>
+      <div class="hub-m-card hub-m-card--core">
+        <svg viewBox="0 0 64 64" width="24" height="24" fill="none" aria-hidden="true">
+  <path d="M44 19C41 14.5 36.2 12 30.8 12C22 12 16 17.4 16 24.4C16 30.2 20.1 33.4 27.6 35.1L31.4 36L34.7 28.4L30.2 27.3C26.5 26.4 25.2 25.3 25.2 23.6C25.2 21.3 27.4 19.8 30.8 19.8C33.8 19.8 36 21 37.5 23.1L44 19Z" fill="#7bb5d9"/>
+  <path d="M20 45C23 49.5 27.8 52 33.2 52C42 52 48 46.6 48 39.6C48 33.8 43.9 30.6 36.4 28.9L32.6 28L29.3 35.6L33.8 36.7C37.5 37.6 38.8 38.7 38.8 40.4C38.8 42.7 36.6 44.2 33.2 44.2C30.2 44.2 28 43 26.5 40.9L20 45Z" fill="#58b698"/>
+</svg>
+        <div>
+          <strong>SYNERIA</strong>
+          <span>Coordination technique, financière et travaux</span>
+        </div>
+      </div>
+      <div class="hub-m-rail hub-m-rail--branch" aria-hidden="true"><span class="hub-m-rail-dot"></span></div>
+      <div class="hub-m-list" role="group" aria-label="Partenaires mobilisés selon l’étape">
+        <button type="button" class="hub-m-node" data-hub-id="be" data-hub-node="be" aria-label="Bureaux d’études">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">01</span>
+        <span class="hub-m-label">Bureaux d’études</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="travaux" data-hub-node="travaux" aria-label="Entreprises de travaux">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">02</span>
+        <span class="hub-m-label">Entreprises de travaux</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="financeurs" data-hub-node="financeurs" aria-label="Financeurs">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">03</span>
+        <span class="hub-m-label">Financeurs</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="solaire" data-hub-node="solaire" aria-label="Spécialistes solaire">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">04</span>
+        <span class="hub-m-label">Spécialistes solaire</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button><button type="button" class="hub-m-node" data-hub-id="achat" data-hub-node="achat" aria-label="Achat d’énergie">
+        <span class="hub-m-dot" aria-hidden="true"></span>
+        <span class="hub-m-idx">05</span>
+        <span class="hub-m-label">Achat d’énergie</span>
+        <span class="hub-m-state" aria-hidden="true">Actif</span>
+      </button>
+      </div>
+      <p class="hub-m-hint">Touchez un partenaire pour voir sur quelles étapes il intervient.</p>
+    </div>
   </div>
       </div>
       <p class="chain-partners">Nous nous appuyons sur un réseau de partenaires choisis pour chaque sujet : bureaux d’études, entreprises de travaux, financeurs, spécialistes du solaire et de l’achat d’énergie. Vous gardez un seul interlocuteur.</p>
@@ -1101,11 +1183,11 @@
 
         <!-- Lignes de grille calibrées -->
         <line x1="54" y1="48" x2="506" y2="48" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
-              <text x="46" y="51.5" text-anchor="end" fill="#64798a" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">100 %</text><line x1="54" y1="85" x2="506" y2="85" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
-              <text x="46" y="88.5" text-anchor="end" fill="#64798a" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">75 %</text><line x1="54" y1="122" x2="506" y2="122" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
-              <text x="46" y="125.5" text-anchor="end" fill="#64798a" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">50 %</text><line x1="54" y1="159" x2="506" y2="159" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
-              <text x="46" y="162.5" text-anchor="end" fill="#64798a" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">25 %</text><line x1="54" y1="196" x2="506" y2="196" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
-              <text x="46" y="199.5" text-anchor="end" fill="#64798a" font-size="9.5" font-weight="500" font-family="Inter, sans-serif">0 %</text>
+              <text x="46" y="51.5" text-anchor="end" fill="#64798a" font-size="11" font-weight="500" font-family="Inter, sans-serif">100 %</text><line x1="54" y1="85" x2="506" y2="85" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
+              <text x="46" y="88.5" text-anchor="end" fill="#64798a" font-size="11" font-weight="500" font-family="Inter, sans-serif">75 %</text><line x1="54" y1="122" x2="506" y2="122" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
+              <text x="46" y="125.5" text-anchor="end" fill="#64798a" font-size="11" font-weight="500" font-family="Inter, sans-serif">50 %</text><line x1="54" y1="159" x2="506" y2="159" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
+              <text x="46" y="162.5" text-anchor="end" fill="#64798a" font-size="11" font-weight="500" font-family="Inter, sans-serif">25 %</text><line x1="54" y1="196" x2="506" y2="196" stroke="rgba(28,61,90,0.1)" stroke-width="1"/>
+              <text x="46" y="199.5" text-anchor="end" fill="#64798a" font-size="11" font-weight="500" font-family="Inter, sans-serif">0 %</text>
 
         <!-- Zone d'écart cuivre (énergie évitée) -->
         <path class="spline-morph" data-spline-gap d="M 78,48 C 138.3,48 151.7,107.2 212,107.2 C 272.3,107.2 285.7,122 346,122 C 406.3,122 419.7,136.8 480,136.8 L 480,48 L 78,48 Z" fill="url(#gapGrad-light)"/>
@@ -1115,15 +1197,15 @@
 
         <!-- Ligne de base plate Sans action -->
         <line data-spline-base x1="54" y1="48" x2="506" y2="48" stroke="#b87338" stroke-width="1.5" stroke-dasharray="5 5"/>
-        <text data-spline-base-label x="504" y="40" text-anchor="end" fill="#b87338" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">Sans action</text>
+        <text data-spline-base-label x="504" y="40" text-anchor="end" fill="#b87338" font-size="10.5" font-weight="600" font-family="Inter, sans-serif">Sans action</text>
 
         <!-- Bande de conformité Décret BACS (visible uniquement sur l'onglet BACS) -->
         <g class="spline-bacs-overlay" data-spline-bacs>
           <rect x="194" y="34" width="36" height="162" rx="4" fill="#267a5f" fill-opacity="0.12" stroke="#267a5f" stroke-opacity="0.35" stroke-width="1"/>
           <line x1="134" y1="42" x2="134" y2="196" stroke="#b87338" stroke-opacity="0.82" stroke-width="1.3" stroke-dasharray="4 3"/>
           <rect x="82" y="18" width="104" height="20" rx="4" fill="#ffffff" stroke="#b87338" stroke-width="1"/>
-          <text x="134" y="31.5" text-anchor="middle" fill="#b87338" font-size="9" font-weight="700" font-family="Inter, sans-serif">&gt; 290 kW · actif</text>
-          <text x="212" y="186" text-anchor="middle" fill="#267a5f" font-size="8.6" font-weight="700" font-family="Inter, sans-serif">&gt; 70 kW</text>
+          <text x="134" y="31.5" text-anchor="middle" fill="#b87338" font-size="9.8" font-weight="700" font-family="Inter, sans-serif">&gt; 290 kW · actif</text>
+          <text x="212" y="186" text-anchor="middle" fill="#267a5f" font-size="9.5" font-weight="700" font-family="Inter, sans-serif">&gt; 70 kW</text>
         </g>
 
         <!-- Crosshair de précision -->
@@ -1134,11 +1216,11 @@
         <path class="spline-morph" data-spline-curve d="M 78,48 C 138.3,48 151.7,107.2 212,107.2 C 272.3,107.2 285.7,122 346,122 C 406.3,122 419.7,136.8 480,136.8" stroke="#267a5f" stroke-width="2.8" stroke-linecap="round"/>
 
         <!-- Étiquettes X et valeurs secondaires -->
-        <text data-spline-xlabel x="78" y="218" text-anchor="middle" fill="#64798a" font-size="11" font-weight="600" font-family="Inter, sans-serif">Référence</text>
-              <text data-spline-val x="78" y="72" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">Départ</text><text data-spline-xlabel x="212" y="218" text-anchor="middle" fill="#64798a" font-size="11" font-weight="600" font-family="Inter, sans-serif">2030</text>
-              <text data-spline-val x="212" y="131.2" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0">− 40 %</text><text data-spline-xlabel x="346" y="218" text-anchor="middle" fill="#64798a" font-size="11" font-weight="600" font-family="Inter, sans-serif">2040</text>
-              <text data-spline-val x="346" y="146" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 50 %</text><text data-spline-xlabel x="480" y="218" text-anchor="middle" fill="#64798a" font-size="11" font-weight="600" font-family="Inter, sans-serif">2050</text>
-              <text data-spline-val x="480" y="160.8" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 60 %</text>
+        <text data-spline-xlabel x="78" y="218" text-anchor="middle" fill="#64798a" font-size="12" font-weight="600" font-family="Inter, sans-serif">Référence</text>
+              <text data-spline-val x="78" y="72" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">Départ</text><text data-spline-xlabel x="212" y="218" text-anchor="middle" fill="#64798a" font-size="12" font-weight="600" font-family="Inter, sans-serif">2030</text>
+              <text data-spline-val x="212" y="131.2" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0">− 40 %</text><text data-spline-xlabel x="346" y="218" text-anchor="middle" fill="#64798a" font-size="12" font-weight="600" font-family="Inter, sans-serif">2040</text>
+              <text data-spline-val x="346" y="146" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 50 %</text><text data-spline-xlabel x="480" y="218" text-anchor="middle" fill="#64798a" font-size="12" font-weight="600" font-family="Inter, sans-serif">2050</text>
+              <text data-spline-val x="480" y="160.8" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif" opacity="0.9">− 60 %</text>
 
         <!-- 4 nœuds concentriques interactifs -->
         <g class="spline-node" data-spline-node="ref" aria-label="Référence Départ">
@@ -1162,7 +1244,7 @@
         <!-- Pilule flottante active -->
         <g class="spline-pill-group" data-spline-pill transform="translate(144, 65.2)">
           <rect x="0" y="0" width="136" height="26" rx="5" fill="#ffffff" stroke="#267a5f" stroke-width="1.35"/>
-          <text data-spline-pill-text x="68" y="17" text-anchor="middle" fill="#1c3d5a" font-size="11" font-weight="700" font-family="Inter, sans-serif">2030 · − 40 %</text>
+          <text data-spline-pill-text x="68" y="17" text-anchor="middle" fill="#1c3d5a" font-size="11.5" font-weight="700" font-family="Inter, sans-serif">2030 · − 40 %</text>
         </g>
       </svg>
     </div>

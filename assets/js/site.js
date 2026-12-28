@@ -300,10 +300,13 @@ function initHeroFlow() {
 
   btns.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.flowBtn)));
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   zones.forEach((z) => {
     const key = z.dataset.isoZone;
-    z.addEventListener("mouseenter", () => setActiveZone(key));
-    z.addEventListener("mouseleave", () => setActiveZone(""));
+    if (canHover) {
+      z.addEventListener("mouseenter", () => setActiveZone(key));
+      z.addEventListener("mouseleave", () => setActiveZone(""));
+    }
     z.addEventListener("click", () => setActiveZone(lens.dataset.activeZone === key ? "" : key));
     z.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
@@ -347,8 +350,9 @@ function initDirectory() {
       panels.forEach((p) => {
         p.hidden = p.dataset.dirPanel !== id;
       });
-      if (scrollMobile && mobileQuery.matches && stageEl) {
-        stageEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      if (scrollMobile && mobileQuery.matches) {
+        const activeRow = rows.find((r) => r.dataset.dirTarget === id);
+        activeRow?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
       }
     }
 
@@ -556,8 +560,11 @@ function initChain() {
       }, 800);
     }
 
-    zone.addEventListener("mouseenter", pauseForHover);
-    zone.addEventListener("mouseleave", resumeAfterHover);
+    const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (canHover) {
+      zone.addEventListener("mouseenter", pauseForHover);
+      zone.addEventListener("mouseleave", resumeAfterHover);
+    }
     zone.addEventListener("focusin", () => {
       isFocused = true;
       window.clearTimeout(timerId);
@@ -572,10 +579,12 @@ function initChain() {
     });
 
     steps.forEach((btn, i) => {
-      btn.addEventListener("mouseenter", () => {
-        pauseForHover();
-        selectStep(i, { animateAuto: false });
-      });
+      if (canHover) {
+        btn.addEventListener("mouseenter", () => {
+          pauseForHover();
+          selectStep(i, { animateAuto: false });
+        });
+      }
       btn.addEventListener("pointerdown", (e) => {
         if (e.pointerType !== "mouse") {
           isLocked = true;
@@ -600,10 +609,12 @@ function initChain() {
 
     hubNodes.forEach((node) => {
       const pid = node.dataset.hubNode;
-      node.addEventListener("mouseenter", () => {
-        pauseForHover();
-        highlightPartner(pid);
-      });
+      if (canHover) {
+        node.addEventListener("mouseenter", () => {
+          pauseForHover();
+          highlightPartner(pid);
+        });
+      }
       node.addEventListener("click", () => {
         isLocked = true;
         clearTimers();
@@ -905,8 +916,11 @@ function initRefrigerationSchematic() {
     textEl.textContent = d.text;
   }
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   nodes.forEach((node) => {
-    node.addEventListener("mouseenter", () => select(node.dataset.schKey));
+    if (canHover) {
+      node.addEventListener("mouseenter", () => select(node.dataset.schKey));
+    }
     node.addEventListener("click", () => select(node.dataset.schKey));
     node.addEventListener("focus", () => select(node.dataset.schKey));
     node.addEventListener("keydown", (e) => {
@@ -1140,9 +1154,12 @@ function initIndustrieSchematic() {
     if (textEl) textEl.textContent = info.text;
   }
 
+  const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   nodes.forEach((n) => {
     const key = n.dataset.indNode;
-    n.addEventListener("mouseenter", () => select(key));
+    if (canHover) {
+      n.addEventListener("mouseenter", () => select(key));
+    }
     n.addEventListener("click", () => select(key));
     n.addEventListener("focus", () => select(key));
     n.addEventListener("keydown", (e) => {
@@ -1155,7 +1172,9 @@ function initIndustrieSchematic() {
 
   cards.forEach((c) => {
     const key = c.dataset.indTopic;
-    c.addEventListener("mouseenter", () => select(key));
+    if (canHover) {
+      c.addEventListener("mouseenter", () => select(key));
+    }
     c.addEventListener("click", () => select(key));
   });
 }

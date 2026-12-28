@@ -174,15 +174,15 @@ function buildThermalScaleSvg(cool, warm, approachCool, approachWarm) {
   const minT = Math.min(-10, Math.floor((cool.outdoor - 5) / 10) * 10);
   const maxT = Math.max(60, Math.ceil((warm.condensation + 5) / 10) * 10);
   const span = Math.max(20, maxT - minT);
-  const left = 112;
-  const right = 500;
+  const left = 104;
+  const right = 516;
   const w = right - left;
   const toX = (t) => Math.round((left + ((t - minT) / span) * w) * 10) / 10;
 
   const ticks = [];
   for (let t = minT; t <= maxT; t += 10) {
     ticks.push(`<line x1="${toX(t)}" y1="22" x2="${toX(t)}" y2="96" stroke="#e4ebf1" stroke-width="1"/>
-      <text x="${toX(t)}" y="112" text-anchor="middle" fill="#64798a" font-size="10" font-family="Inter, sans-serif">${t} °C</text>`);
+      <text x="${toX(t)}" y="114" text-anchor="middle" fill="#64798a" font-size="11.5" font-family="Inter, sans-serif">${t} °C</text>`);
   }
 
   const cX1 = toX(cool.outdoor);
@@ -191,21 +191,21 @@ function buildThermalScaleSvg(cool, warm, approachCool, approachWarm) {
   const wX2 = toX(warm.condensation);
 
   return `<div class="thermal-scale">
-    <svg viewBox="0 0 540 124" fill="none" role="img" aria-label="Échelle visuelle des écarts air extérieur vers condensation">
+    <svg viewBox="0 0 540 126" fill="none" role="img" aria-label="Échelle visuelle des écarts air extérieur vers condensation">
       ${ticks.join("")}
-      <text x="6" y="46" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Relevé frais</text>
+      <text x="6" y="46" fill="#1c3d5a" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Relevé frais</text>
       <rect x="${cX1}" y="35" width="${Math.max(4, cX2 - cX1)}" height="14" rx="7" fill="#1d5f8a" opacity="0.22"/>
       <line x1="${cX1}" y1="42" x2="${cX2}" y2="42" stroke="#1d5f8a" stroke-width="2.5"/>
       <circle cx="${cX1}" cy="42" r="4.5" fill="#1d5f8a"/>
       <circle cx="${cX2}" cy="42" r="4.5" fill="#b87338"/>
-      <text x="${(cX1 + cX2) / 2}" y="30" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">Δ ${formatFr(approachCool, 1)} K</text>
+      <text x="${(cX1 + cX2) / 2}" y="29" text-anchor="middle" fill="#1c3d5a" font-size="12" font-weight="700" font-family="Inter, sans-serif">Δ ${formatFr(approachCool, 1)} K</text>
 
-      <text x="6" y="82" fill="#1c3d5a" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Relevé chaud</text>
+      <text x="6" y="82" fill="#1c3d5a" font-size="12.5" font-weight="600" font-family="Inter, sans-serif">Relevé chaud</text>
       <rect x="${wX1}" y="71" width="${Math.max(4, wX2 - wX1)}" height="14" rx="7" fill="#267a5f" opacity="0.22"/>
       <line x1="${wX1}" y1="78" x2="${wX2}" y2="78" stroke="#267a5f" stroke-width="2.5"/>
       <circle cx="${wX1}" cy="78" r="4.5" fill="#267a5f"/>
       <circle cx="${wX2}" cy="78" r="4.5" fill="#b87338"/>
-      <text x="${(wX1 + wX2) / 2}" y="66" text-anchor="middle" fill="#1c3d5a" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">Δ ${formatFr(approachWarm, 1)} K</text>
+      <text x="${(wX1 + wX2) / 2}" y="65" text-anchor="middle" fill="#1c3d5a" font-size="12" font-weight="700" font-family="Inter, sans-serif">Δ ${formatFr(approachWarm, 1)} K</text>
     </svg>
   </div>`;
 }
