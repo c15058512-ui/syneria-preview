@@ -29,8 +29,8 @@
   --radius-md: 8px;
   --radius-lg: 12px;
 
-  --max-w: 1240px;
-  --gutter: clamp(20px, 4vw, 48px);
+  --max-w: clamp(1240px, 86vw, 1560px);
+  --gutter: clamp(20px, 3.5vw, 56px);
   --section-y: clamp(68px, 8.8vw, 124px);
   --header-h: 76px;
 }
@@ -42,7 +42,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -118,7 +117,7 @@ textarea {
 }
 
 .container--narrow {
-  max-width: calc(920px + var(--gutter) * 2);
+  max-width: calc(1040px + var(--gutter) * 2);
 }
 
 /* ============================================================================
@@ -137,7 +136,7 @@ h4 {
 }
 
 .display-h1 {
-  font-size: clamp(2.4rem, 4.9vw, 4.25rem);
+  font-size: clamp(2.35rem, 4.3vw, 4.45rem);
   font-weight: 600;
   letter-spacing: -0.044em;
   line-height: 1.01;
@@ -416,7 +415,7 @@ h4 {
   background: #ffffff;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  box-shadow: 0 24px 54px rgba(18, 40, 61, 0.12), 0 2px 8px rgba(18, 40, 61, 0.04);
+  box-shadow: 0 12px 24px rgba(18, 40, 61, 0.1), 0 2px 6px rgba(18, 40, 61, 0.04);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px 28px;
@@ -578,6 +577,15 @@ h4 {
   display: block;
 }
 
+@media (min-width: 1024px) {
+  .hero-flux--home {
+    min-height: calc(100vh - var(--header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
 .hero-flux--compact {
   min-height: clamp(290px, 38svh, 390px);
   display: flex;
@@ -592,7 +600,30 @@ h4 {
   pointer-events: none;
   will-change: transform;
   contain: strict;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 0;
+}
+
+.flux-canvas--drift {
+  opacity: 0.72;
+  will-change: transform, opacity;
+  animation: fluxDrift 14s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+
+.hero-flux.is-in-view .flux-canvas--drift {
+  animation-play-state: running;
+}
+
+@keyframes fluxDrift {
+  0% {
+    transform: translate3d(-1.4%, 0.9%, 0) scale(1.03);
+    opacity: 0.62;
+  }
+  100% {
+    transform: translate3d(1.4%, -0.9%, 0) scale(1.03);
+    opacity: 0.88;
+  }
 }
 
 .hero-flux::before {
@@ -630,7 +661,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 }
 
 .hero-centered {
-  max-width: 820px;
+  max-width: 900px;
   margin: 0 auto clamp(18px, 2.6vw, 28px);
   text-align: center;
   display: flex;
@@ -723,8 +754,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   contain: layout style;
   border: 1px solid rgba(255, 255, 255, 0.94);
   box-shadow:
-    0 30px 70px rgba(19, 43, 64, 0.1),
-    0 6px 18px rgba(19, 43, 64, 0.04),
+    0 12px 24px rgba(19, 43, 64, 0.08),
     0 1px 0 rgba(255, 255, 255, 0.98) inset,
     0 0 0 1px rgba(28, 61, 90, 0.09);
   border-radius: var(--radius-lg);
@@ -817,6 +847,8 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .lens-iso-svg {
   width: 100%;
   height: auto;
+  max-height: 360px;
+  margin: 0 auto;
 }
 
 /* Transitions interactives de la scène isométrique 2.5D */
@@ -837,19 +869,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .iso-waste-plume {
   stroke-dasharray: 5 5;
-  animation: plumeRise 2.6s linear infinite;
-  animation-play-state: paused;
-}
-
-.hero-lens.is-in-view .iso-waste-plume,
-.dc-stage-card.is-in-view .iso-waste-plume {
-  animation-play-state: running;
-}
-
-@keyframes plumeRise {
-  to {
-    stroke-dashoffset: 20;
-  }
 }
 
 .iso-recovery-pipe {
@@ -858,13 +877,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .iso-recovery-flow {
   stroke-dasharray: 7 7;
-  animation: schFlow 2.1s linear infinite;
-  animation-play-state: paused;
   transition: opacity 420ms ease;
-}
-
-.hero-lens.is-in-view .iso-recovery-flow {
-  animation-play-state: running;
 }
 
 .hero-lens[data-flow-mode="initial"] .iso-recovery-pipe {
@@ -874,7 +887,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .hero-lens[data-flow-mode="initial"] .iso-recovery-flow,
 .hero-lens.is-in-view[data-flow-mode="initial"] .iso-recovery-flow {
   opacity: 0.06;
-  animation-play-state: paused;
 }
 
 .hero-lens[data-flow-mode="syneria"] .iso-recovery-pipe {
@@ -887,13 +899,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .iso-electric-flow {
   stroke-dasharray: 6 8;
-  animation: schFlow 2.6s linear infinite;
-  animation-play-state: paused;
   transition: opacity 420ms ease;
-}
-
-.hero-lens.is-in-view .iso-electric-flow {
-  animation-play-state: running;
 }
 
 .hero-lens[data-flow-mode="initial"] .iso-electric-flow {
@@ -933,20 +939,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .iso-fan-spin {
   transform-box: fill-box;
   transform-origin: center;
-  will-change: transform;
-  animation: subtleSpin 6s linear infinite;
-  animation-play-state: paused;
-}
-
-.hero-lens.is-in-view .iso-fan-spin,
-.expertise-card:hover .iso-fan-spin {
-  animation-play-state: running;
-}
-
-@keyframes subtleSpin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 
 @keyframes pulseDotGpu {
@@ -1396,7 +1388,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   border-radius: var(--radius-md);
   padding: 0;
   overflow: hidden;
-  box-shadow: 0 20px 46px rgba(19, 43, 64, 0.07);
+  box-shadow: 0 10px 22px rgba(19, 43, 64, 0.06);
 }
 
 .dir-panel {
@@ -1851,33 +1843,10 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .orbital-ring-spin {
   transform-origin: 365px 155px;
-  will-change: transform;
-  animation: orbitalRotate 48s linear infinite;
-  animation-play-state: paused;
 }
 
 .orbital-ring-spin--reverse {
   transform-origin: 365px 155px;
-  will-change: transform;
-  animation: orbitalRotateReverse 64s linear infinite;
-  animation-play-state: paused;
-}
-
-[data-chain].is-in-view .orbital-ring-spin,
-[data-chain].is-in-view .orbital-ring-spin--reverse {
-  animation-play-state: running;
-}
-
-@keyframes orbitalRotate {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes orbitalRotateReverse {
-  to {
-    transform: rotate(-360deg);
-  }
 }
 
 .hub-line {
@@ -1891,12 +1860,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   stroke: #77d4b3;
   stroke-width: 2.3;
   stroke-dasharray: 6 6;
-  animation: schFlow 2s linear infinite;
-  animation-play-state: paused;
-}
-
-[data-chain].is-in-view .hub-line.is-lit {
-  animation-play-state: running;
 }
 
 .hub-node {
@@ -1988,7 +1951,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 .expertise-card:hover {
   border-color: var(--blue);
   transform: translateY(-3px);
-  box-shadow: 0 20px 44px rgba(19, 43, 64, 0.09);
+  box-shadow: 0 10px 22px rgba(19, 43, 64, 0.08);
 }
 
 .expertise-visual {
@@ -2041,18 +2004,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .bp-flow {
   stroke-dasharray: 5 5;
-  animation: schFlow 3s linear infinite;
-  animation-play-state: paused;
-}
-
-[data-chain].is-in-view .bp-flow,
-.expertise-card:hover .bp-flow,
-.expertise-card:focus-visible .bp-flow {
-  animation-play-state: running;
-}
-
-.expertise-card:hover .bp-flow {
-  animation-duration: 1.6s;
 }
 
 .expertise-body {
@@ -2152,7 +2103,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
   padding: 24px 24px 20px;
-  box-shadow: 0 20px 48px rgba(19, 43, 64, 0.07);
+  box-shadow: 0 10px 22px rgba(19, 43, 64, 0.06);
 }
 
 .decret-explorer--marine {
@@ -2495,18 +2446,6 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
 
 .sch-flow-dash {
   stroke-dasharray: 7 7;
-  animation: schFlow 2.6s linear infinite;
-  animation-play-state: paused;
-}
-
-.schematic-card.is-in-view .sch-flow-dash {
-  animation-play-state: running;
-}
-
-@keyframes schFlow {
-  to {
-    stroke-dashoffset: -28;
-  }
 }
 
 .schematic-inspector {
@@ -3636,16 +3575,7 @@ body.has-hero-cta .site-header:not(.is-past-hero) .btn--nav:hover {
     transform: none !important;
     transition: none !important;
   }
-  .sch-flow-dash,
-  .flow-dash,
-  .bp-flow,
-  .hub-line.is-lit,
-  .iso-waste-plume,
-  .iso-recovery-flow,
-  .iso-electric-flow,
-  .iso-fan-spin,
-  .orbital-ring-spin,
-  .orbital-ring-spin--reverse,
+  .flux-canvas--drift,
   .lens-dot,
   .chain-cycle-dot,
   .chain-step-fill {

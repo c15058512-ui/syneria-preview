@@ -28,10 +28,11 @@ function initHeaderScroll() {
 
   measure();
   window.addEventListener("load", () => { measure(); update(); }, { passive: true });
-  window.addEventListener("resize", () => { measure(); update(); }, { passive: true });
-  if ("ResizeObserver" in window && document.body) {
-    new ResizeObserver(() => { measure(); }).observe(document.body);
-  }
+  let resizeTimer = null;
+  window.addEventListener("resize", () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => { measure(); update(); }, 120);
+  }, { passive: true });
   window.addEventListener("scroll", () => {
     if (!ticking) {
       ticking = true;
@@ -41,19 +42,17 @@ function initHeaderScroll() {
   update();
 }
 
-// Active uniquement les animations SVG décoratives visibles à l'écran et quand l'onglet est actif
+// Active uniquement les calques animés GPU visibles à l'écran et quand l'onglet est actif
 function initAnimScopes() {
   const scopes = Array.from(
-    document.querySelectorAll(".hero-lens, [data-chain], .schematic-card, .dc-stage-card, .ind-schematic-card")
+    document.querySelectorAll(".hero-flux, .hero-lens, [data-chain], .schematic-card, .dc-stage-card, .ind-schematic-card")
   );
   if (scopes.length === 0) return;
 
-  if (!("IntersectionObserver" in window)) {
-    scopes.forEach((el) => el.classList.add("is-in-view"));
-    return;
-  }
+  scopes.forEach((el) => el.classList.add("is-in-view"));
+  if (!("IntersectionObserver" in window)) return;
 
-  const visibleSet = new Set();
+  const visibleSet = new Set(scopes);
   function sync() {
     const activeTab = !document.hidden;
     scopes.forEach((el) => {
