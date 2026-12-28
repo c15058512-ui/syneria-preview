@@ -42,6 +42,71 @@ function initHeaderScroll() {
   update();
 }
 
+// Empêche toute collision entre la navigation et le CTA ou tout débordement à droite
+function initHeaderFit() {
+  const headers = Array.from(document.querySelectorAll(".site-header"));
+  if (headers.length === 0) return;
+
+  headers.forEach((header) => {
+    const inner = header.querySelector(".header-inner");
+    const brand = inner?.querySelector(".brand");
+    const nav = inner?.querySelector(".desktop-nav");
+    const actions = inner?.querySelector(".header-actions");
+    if (!inner || !brand || !nav || !actions) return;
+
+    const isPreviewStage = Boolean(header.closest(".syneria-stage"));
+    const minGap = isPreviewStage ? 8 : 16;
+    const tightGap = isPreviewStage ? 6 : 14;
+
+    function fits(reqGap) {
+      const navStyle = window.getComputedStyle(nav);
+      if (navStyle.display === "none") return true;
+      const innerRect = inner.getBoundingClientRect();
+      const innerStyle = window.getComputedStyle(inner);
+      const padL = parseFloat(innerStyle.paddingLeft) || 0;
+      const padR = parseFloat(innerStyle.paddingRight) || 0;
+      const rightLimit = innerRect.right - padR;
+      const brandRect = brand.getBoundingClientRect();
+      const navRect = nav.getBoundingClientRect();
+      const navItems = Array.from(nav.children);
+      const lastNavRight = navItems.length
+        ? Math.max(navRect.right, navItems[navItems.length - 1].getBoundingClientRect().right)
+        : navRect.right;
+      const actionsRect = actions.getBoundingClientRect();
+      const brandToNav = navRect.left - brandRect.right;
+      const navToCta = actionsRect.left - lastNavRight;
+      const rightOverflow = actionsRect.right - rightLimit;
+      return brandToNav >= reqGap && navToCta >= reqGap && rightOverflow <= 1;
+    }
+
+    function check() {
+      header.classList.remove("is-tight-nav", "is-compact-nav");
+      if (window.getComputedStyle(nav).display === "none") return;
+      if (fits(minGap)) return;
+      header.classList.add("is-tight-nav");
+      if (fits(tightGap)) return;
+      header.classList.remove("is-tight-nav");
+      header.classList.add("is-compact-nav");
+    }
+
+    check();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(check);
+    }
+    window.addEventListener("load", check, { passive: true });
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => check());
+      ro.observe(inner);
+    } else {
+      let t = null;
+      window.addEventListener("resize", () => {
+        window.clearTimeout(t);
+        t = window.setTimeout(check, 80);
+      }, { passive: true });
+    }
+  });
+}
+
 // Active uniquement les calques animés GPU visibles à l'écran et quand l'onglet est actif
 function initAnimScopes() {
   const scopes = Array.from(
@@ -1157,6 +1222,7 @@ function initHeatFilter() {
 }
 
 initHeaderScroll();
+initHeaderFit();
 initAnimScopes();
 initDesktopDropdowns();
 initMobileDrawer();
